@@ -19,4 +19,7 @@ interface TransactionDao {
 
     @Query("SELECT COALESCE(SUM(amount), 0) FROM transactions WHERE type = 'DEPENSE'")
     fun observeTotalExpense(): Flow<Long>
+
+    @Query("SELECT COUNT(*) FROM transactions")
+    suspend fun count(): Int
 }

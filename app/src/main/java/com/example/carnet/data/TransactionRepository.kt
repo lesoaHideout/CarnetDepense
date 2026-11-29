@@ -13,4 +13,6 @@ class TransactionRepository @Inject constructor(
     val totalExpense: Flow<Long> = dao.observeTotalExpense()
 
     suspend fun add(transaction: TransactionEntity) = dao.insert(transaction)
+
+    suspend fun count(): Int = dao.count()
 }
