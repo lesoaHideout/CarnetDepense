@@ -5,9 +5,9 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
-import androidx.compose.material3.Text
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import com.example.carnet.ui.home.HomeScreen
 import com.example.carnet.ui.home.HomeViewModel
 import com.example.carnet.ui.theme.CarnetDepenseTheme
 import dagger.hilt.android.AndroidEntryPoint
@@ -23,7 +23,10 @@ class MainActivity : ComponentActivity() {
         setContent {
             CarnetDepenseTheme {
                 val uiState by viewModel.uiState.collectAsState()
-                Text("Solde : ${uiState.balance} (${uiState.transactions.size} transactions)")
+                HomeScreen(
+                    uiState = uiState,
+                    onAddClick = { /* jour 5 : ouvrir le formulaire */ }
+                )
             }
         }
     }
